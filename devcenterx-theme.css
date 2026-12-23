@@ -241,3 +241,54 @@ body *:not(.spinner):not(.loading-spinner):not([class*="spin"])::after {
   background: none !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* Copper details: frames, rules, badges and step numerals. Red stays the main action color. */
+:root {
+  --dcx-copper-ink: var(--dcx-copper-deep);
+  --dcx-copper-line: color-mix(in srgb, var(--dcx-copper-deep) 58%, transparent);
+  --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper-deep) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dcx-copper-ink: var(--dcx-copper);
+    --dcx-copper-line: color-mix(in srgb, var(--dcx-copper) 55%, transparent);
+    --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper) 12%, transparent);
+  }
+}
+.emoji-hero {
+  display: inline-block;
+  border: 1px solid var(--dcx-copper-line) !important;
+  border-radius: 16px !important;
+  padding: 6px 14px !important;
+  background-color: var(--dcx-copper-soft) !important;
+}
+#app.card {
+  border-top: 2px solid var(--dcx-copper-ink) !important;
+}
+h1, h2, h3 {
+  text-decoration: underline !important;
+  text-decoration-color: var(--dcx-copper-ink) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 8px !important;
+}
+.count-btn {
+  border-color: var(--dcx-copper-line) !important;
+}
+.count-btn:hover {
+  border-color: var(--dcx-copper-ink) !important;
+}
+.count-btn.active {
+  border-color: var(--dcx-copper-ink) !important;
+  box-shadow: 0 0 0 2px var(--dcx-copper-soft) !important;
+}
+.summary-box {
+  border-left: 3px solid var(--dcx-copper-ink) !important;
+}
+.preview-content {
+  border: 1px solid var(--dcx-copper-line) !important;
+  border-radius: 12px;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--dcx-copper-ink) !important;
+  box-shadow: 0 0 0 3px var(--dcx-copper-soft) !important;
+}
