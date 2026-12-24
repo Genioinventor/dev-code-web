@@ -216,7 +216,7 @@
     if (!dom) { show('#step-domains'); return; }
     show('#step-domain-check');
     if (domainCheckLink) {
-      domainCheckLink.innerHTML = `<strong>Dominio:</strong> <span style="color:#7dd3fc">https://${dom}.netlify.app</span>`;
+      domainCheckLink.innerHTML = `<strong>Dominio:</strong> <span style="color:#6db8ff">https://${dom}.netlify.app</span>`;
     }
     if (domainCheckConfirm) domainCheckConfirm.classList.add('hidden');
   }
@@ -305,7 +305,7 @@
 
   // Final summary render
   const finalTitle = qs('#final-title'), summaryBox = qs('#summary');
-  function populateSummary() { if (finalTitle) finalTitle.textContent = '¡TODO LISTO, ' + (state.name ? state.name.toUpperCase() : 'INVENTOR') + '! 💥'; if (summaryBox) summaryBox.innerHTML = ''; const info = document.createElement('div'); info.style.display = 'flex'; info.style.justifyContent = 'space-between'; info.style.gap = '12px'; const left = document.createElement('div'); left.innerHTML = `<p><strong>Usuario:</strong> ${state.name}</p>` + (state.country ? `<p><strong>País:</strong> ${state.country}</p>` : ''); const right = document.createElement('div'); right.innerHTML = `<p><strong>Objetivo:</strong> ${state.goal || ''}</p><p><strong>Sitios:</strong> ${state.count}</p>`; info.appendChild(left); info.appendChild(right); summaryBox && summaryBox.appendChild(info); for (let i = 0; i < state.count; i++) { const d = document.createElement('div'); d.style.marginTop = '8px'; d.style.padding = '10px'; d.style.borderRadius = '10px'; d.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'; const title = document.createElement('div'); title.style.color = '#7dd3fc'; title.style.fontWeight = '800'; title.textContent = 'https://' + (state.domains[i] || '(sin definir)') + '.netlify.app'; d.appendChild(title); if (state.desc[i]) { const p = document.createElement('div'); p.style.marginTop = '6px'; p.style.color = 'rgba(255,255,255,0.95)'; p.style.fontSize = '13px'; p.textContent = state.desc[i]; d.appendChild(p); } summaryBox && summaryBox.appendChild(d); } }
+  function populateSummary() { if (finalTitle) finalTitle.textContent = '¡TODO LISTO, ' + (state.name ? state.name.toUpperCase() : 'INVENTOR') + '! 💥'; if (summaryBox) summaryBox.innerHTML = ''; const info = document.createElement('div'); info.style.display = 'flex'; info.style.justifyContent = 'space-between'; info.style.gap = '12px'; const left = document.createElement('div'); left.innerHTML = `<p><strong>Usuario:</strong> ${state.name}</p>` + (state.country ? `<p><strong>País:</strong> ${state.country}</p>` : ''); const right = document.createElement('div'); right.innerHTML = `<p><strong>Objetivo:</strong> ${state.goal || ''}</p><p><strong>Sitios:</strong> ${state.count}</p>`; info.appendChild(left); info.appendChild(right); summaryBox && summaryBox.appendChild(info); for (let i = 0; i < state.count; i++) { const d = document.createElement('div'); d.style.marginTop = '8px'; d.style.padding = '10px'; d.style.borderRadius = '10px'; d.style.background = 'linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'; const title = document.createElement('div'); title.style.color = '#6db8ff'; title.style.fontWeight = '800'; title.textContent = 'https://' + (state.domains[i] || '(sin definir)') + '.netlify.app'; d.appendChild(title); if (state.desc[i]) { const p = document.createElement('div'); p.style.marginTop = '6px'; p.style.color = 'rgba(255,255,255,0.95)'; p.style.fontSize = '13px'; p.textContent = state.desc[i]; d.appendChild(p); } summaryBox && summaryBox.appendChild(d); } }
 
   // Confetti (simple canvas) — triggered on final
   const confettiCanvas = qs('#confetti-canvas') || (() => {
@@ -315,7 +315,7 @@
   resizeConfettiFull();
   const confettiCtx = confettiCanvas.getContext('2d');
   let confettiPieces = [];
-  function spawnConfetti() { const colors = ['#f97316', '#f43f5e', '#06b6d4', '#8b5cf6', '#f59e0b', '#34d399']; for (let i = 0; i < 80; i++) { confettiPieces.push({ x: Math.random() * confettiCanvas.width, y: -Math.random() * 500 + confettiCanvas.height * 0.05, r: 3 + Math.random() * 6, c: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360, velY: 2 + Math.random() * 6, velX: (Math.random() - 0.5) * 6 }); } }
+  function spawnConfetti() { const colors = ['#b3261e', '#ff6257', '#1f66a8', '#6db8ff', '#8a5a3e', '#1f66a8']; for (let i = 0; i < 80; i++) { confettiPieces.push({ x: Math.random() * confettiCanvas.width, y: -Math.random() * 500 + confettiCanvas.height * 0.05, r: 3 + Math.random() * 6, c: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360, velY: 2 + Math.random() * 6, velX: (Math.random() - 0.5) * 6 }); } }
   function updateConfetti() { confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); for (let p of confettiPieces) { p.x += p.velX; p.y += p.velY; p.rot += p.velX; confettiCtx.save(); confettiCtx.translate(p.x, p.y); confettiCtx.rotate(p.rot * Math.PI / 180); confettiCtx.fillStyle = p.c; confettiCtx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6); confettiCtx.restore(); } confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 50); }
   let confettiInterval = null;
   function triggerConfetti() { spawnConfetti(); if (confettiInterval) clearInterval(confettiInterval); confettiInterval = setInterval(() => { updateConfetti(); if (confettiPieces.length === 0) { clearInterval(confettiInterval); confettiInterval = null; } }, 16); }
@@ -674,7 +674,7 @@
 
         // BACKGROUND
         const g = ctx.createLinearGradient(0, 0, width, height);
-        g.addColorStop(0, '#041526'); g.addColorStop(0.35, '#023e6b'); g.addColorStop(0.68, '#0ea5e9'); g.addColorStop(1, '#f97316');
+        g.addColorStop(0, '#111823'); g.addColorStop(0.35, '#174f84'); g.addColorStop(0.68, '#1f66a8'); g.addColorStop(1, '#b3261e');
         ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
 
         const radial = ctx.createRadialGradient(width * 0.7, height * 0.2, 40, width * 0.7, height * 0.2, Math.max(width, height));
@@ -688,7 +688,7 @@
 
         // PANEL
         const pad = 40;
-        ctx.save(); ctx.shadowColor = 'rgba(2,6,23,0.6)'; ctx.shadowBlur = 30; ctx.fillStyle = 'rgba(8,20,30,0.42)';
+        ctx.save(); ctx.shadowColor = 'rgba(10, 15, 22, 0.6)'; ctx.shadowBlur = 30; ctx.fillStyle = 'rgba(17, 24, 35, 0.42)';
         roundRect(ctx, pad, pad, width - pad * 2, height - pad * 2, 26); ctx.fill(); ctx.restore();
         ctx.save(); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.06)';
         roundRect(ctx, pad, pad, width - pad * 2, height - pad * 2, 26); ctx.stroke(); ctx.restore();
@@ -786,7 +786,7 @@
           ctx.restore();
 
           // icono del dominio y texto a la misma altura
-          ctx.font = '20px Arial'; ctx.fillStyle = '#7dd3fc';
+          ctx.font = '20px Arial'; ctx.fillStyle = '#6db8ff';
           ctx.fillText('🌐', cardX + 12, curY + 24); // Ajustamos la posición vertical del emoji
 
           // Dominio completo al lado del emoji (misma altura)
